@@ -21,7 +21,7 @@
     "games": {
         "supported": ["*"]
     },
-    "version": "1.0.2-dev",
+    "version": "1.1.0",
     "namespace": "KraftInk\\Plugins\\Vote\\",
     "provider": "KraftInk\\Plugins\\Vote\\Providers\\PluginServiceProvider",
     "permissions": {
