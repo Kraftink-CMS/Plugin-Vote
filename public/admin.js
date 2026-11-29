@@ -68,6 +68,7 @@ const initializeVoteAdmin = (root = document) => {
     select(root, '[data-vote-site-form]').forEach((form) => {
         const selector = form.querySelector('[data-vote-provider]');
         const delay = form.querySelector('[name="cooldown_minutes"]');
+        const voteUrl = form.elements.namedItem('url');
         const deliveryMode = form.querySelector('[data-vote-delivery-mode]');
         const votifierConfig = form.querySelector('[data-votifier-config]');
         const votifierCopy = form.querySelector('[data-votifier-copy]');
@@ -123,7 +124,9 @@ const initializeVoteAdmin = (root = document) => {
                 group.hidden = !visible;
                 group.querySelectorAll('input, select, textarea').forEach((input) => (input.disabled = !visible));
             });
-            delay.min = selector.selectedOptions[0].dataset.minimum || '1';
+            const option = selector.selectedOptions[0];
+            delay.min = option.dataset.minimum || '1';
+            voteUrl.placeholder = option.dataset.exampleUrl || 'https://';
             updateDelivery();
         };
         selector.addEventListener('change', () => {

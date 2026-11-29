@@ -44,7 +44,8 @@ class PluginServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../../config/votifier.php', 'vote.votifier');
         $this->app->singleton(ProviderRegistry::class, function () {
             $registry = new ProviderRegistry();
-            $registry->register('serveur-prive', ServeurPrive::class);
+            $registry->registerProvider(new ServeurPrive('serveur-prive', 'Serveur Privé', 'serveur-prive.net', '', 90));
+            $registry->registerProvider(new ServeurPrive('private-server', 'Private Server', 'private-server.net', '/en', 1440));
             $registry->register('minecraft-mp', MinecraftMp::class);
             $registry->register('serveurs-minecraft', ServeursMinecraft::class);
             $registry->register('serveur-minecraft-com', ServerMinecraft::class);
