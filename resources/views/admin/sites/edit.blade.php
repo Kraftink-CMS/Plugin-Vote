@@ -1,5 +1,6 @@
 @use('KraftInk\Plugins\Vote\Services\Providers\CallbackProvider')
 @use('KraftInk\Plugins\Vote\Services\Providers\ProviderRegistry')
+@use('KraftInk\Plugins\Vote\Services\Providers\ServeurPrive')
 @extends('admin.layouts.layout')
 @section('title', $site?->name ?? __('vote::admin.sites.new'))
 @section('content')
@@ -35,6 +36,9 @@
                             </option>
                             @foreach ($providers as $provider)
                                 <option value="{{ $provider->id() }}" data-minimum="{{ $provider->minimumCooldown() }}"
+                                    @if ($provider instanceof ServeurPrive)
+                                        data-example-url="{{ $provider->exampleVoteUrl() }}"
+                                    @endif
                                     @selected(old('provider', $site?->provider) === $provider->id())>{{ $provider->name() }}</option>
                             @endforeach
                         </select>
